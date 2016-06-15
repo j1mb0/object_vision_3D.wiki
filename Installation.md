@@ -57,10 +57,10 @@ This is required because it breaks if left in the source folder. Our conjecture 
 
 #Running Package Nodes
 
-* Run the node.
+* Run the node.  
 `rosrun object_vision object_recognition`  
-or  
-'rosrun object_vision object_segmentation`
+or   
+`rosrun object_vision object_segmentation`
 * If you need to change parameters, please run  
 `rosrun rqt_reconfigure rqt_reconfigure`  
 * Keep in mind that the training stage must complete before the ROS node is initialized and ready to use. If the model was previously trained, it will not re-train. 
