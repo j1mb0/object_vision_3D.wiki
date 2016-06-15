@@ -1,6 +1,6 @@
 Our vision software was developed using the following:
-Ubuntu 14.04 
-[ROS Indigo Igloo](http://wiki.ros.org/indigo/Installation/Ubuntu)
+*Ubuntu 14.04 
+*[ROS Indigo Igloo](http://wiki.ros.org/indigo/Installation/Ubuntu)
 
 Please set up both of these on your machine. Effort is being made to make this ROS package compatible with Kinetic Kame.
 
