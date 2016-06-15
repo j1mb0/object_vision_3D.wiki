@@ -10,7 +10,7 @@ We used the [Intel Realsense R200](https://github.com/intel-ros/realsense) camer
 #Building PCL 3D Recognition Framework  
 Our ROS package uses a lot of resources from the PCL 3D Recognition Framework contained within the PCL Applications. This means users must build and install PCL from source with BUILD_apps and BUILD_apps_3d_rec_framework flags turned on.
 
-1. Clone PCL Trunk down (or a stable source, we used trunk).  
+1. Clone PCL Trunk down (or a stable source, we used trunk).     
      git clone https://github.com/PointCloudLibrary/pcl pcl-trunk
 2. Make the build directory.
      cd pcl-trunk && mkdir build && cd build
