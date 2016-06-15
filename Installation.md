@@ -10,7 +10,7 @@ We used the [Intel Realsense R200](https://github.com/intel-ros/realsense) camer
 #Building PCL 3D Recognition Framework  
 Our ROS package uses a lot of resources from the PCL 3D Recognition Framework contained within the PCL Applications. This means users must build and install PCL from source with BUILD_apps and BUILD_apps_3d_rec_framework flags turned on.
 
-1. Clone PCL Trunk down (or a stable source, we used trunk).    
+1. Clone PCL Trunk down (1.8 or greater).    
                 `git clone https://github.com/PointCloudLibrary/pcl pcl-trunk`
 2. Make the build directory.  
      `cd pcl-trunk && mkdir build && cd build`
@@ -30,10 +30,35 @@ Then press [g] to generate and exit.
 8. Install  
      `sudo make -j2 install`
 
+# Concerning Build Errors
+We recently preformed a fresh install starting from Ubuntu. We had no dependency errors using 14.04. Our installation process was:
+1. Fresh Ubuntu 14.04.
+2. ROS Indigo Full Desktop install. 
+3. Building PCL from source. 
 
+This process had no dependency errors, which was actually quite the relief. One of our members had a nightmare situation with build errors due to dependencies failing late in the build. It kind of ruined his day. 
 
+If you have a build error due to a dependency, please look at the [official build instructions from pcl](http://www.pointclouds.org/documentation/tutorials/compiling_pcl_posix.php) for a list of dependencies. For another view on building from source, this [guide by Larry Lisky](https://larrylisky.com/2014/03/03/installing-pcl-on-ubuntu/) might be useful. Keep in mind that guide is old and the versions are not the latest. 
 
+#Setting up the package. 
 
-[These are the base instructions on how to build from source](http://www.pointclouds.org/documentation/tutorials/compiling_pcl_posix.php). We will follow the same process, but with some slight modifications. The full instructions for building from source are below, 
+We have a [13 minute video explaining this process](https://youtu.be/8A24E32j7WM), if instructions are not your thing. 
+
+1. Clone our package into your ros workspace. 
+`cd ~/catkin_ws/src`
+`git clone https://github.com/j1mb0/object_vision_3D.git`
+2. Build the package  
+`cd ~/catkin_ws`  
+`catkin_make`  
+If it does not succeed, you did not build PCL 1.8 or greater from source correctly. 
+3. Copy the model database to your root  
+`cp -r ~/catkin_ws/src/object_vision_3D/model_db/ ~`  
+This is required because it breaks if left in the source folder. Our conjecture is that is that file path was too long. We are looking into why and will give a real verified reason in the future.
+4. Run the node.
+`rosrun object_vision object_recognition`  
+or  
+'rosrun object_vision object_segmentation`
+5. If you need to change parameters, please run  
+`rosrun rqt_reconfigure rqt_reconfigure`
 
 
