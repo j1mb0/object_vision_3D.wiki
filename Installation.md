@@ -54,11 +54,15 @@ If it does not succeed, you did not build PCL 1.8 or greater from source correct
 3. Copy the model database to your root  
 `cp -r ~/catkin_ws/src/object_vision_3D/model_db/ ~`  
 This is required because it breaks if left in the source folder. Our conjecture is that is that file path was too long. We are looking into why and will give a real verified reason in the future.
-4. Run the node.
+
+#Running Package Nodes
+
+* Run the node.
 `rosrun object_vision object_recognition`  
 or  
 'rosrun object_vision object_segmentation`
-5. If you need to change parameters, please run  
-`rosrun rqt_reconfigure rqt_reconfigure`
+* If you need to change parameters, please run  
+`rosrun rqt_reconfigure rqt_reconfigure`  
+* Keep in mind that the training stage must complete before the ROS node is initialized and ready to use. If the model was previously trained, it will not re-train. 
 
 
